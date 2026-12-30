@@ -14,7 +14,7 @@ def colorful_text(text):
 
 @app.route("/")
 def index():
-    colored_message = colorful_text("hello appsec world")
+    colored_message = colorful_text("hello from Danil")
     html = f"""
     <html>
     <head><title>Colorful Output</title></head>
