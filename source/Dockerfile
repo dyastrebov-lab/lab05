@@ -9,6 +9,8 @@ COPY --from=builder /wheels /wheels
 COPY requirements.txt .
 RUN pip install --no-index --find-links=/wheels -r requirements.txt
 COPY typersteel.py .
+RUN useradd -u 10001 -M -s /usr/sbin/nologin appuser
+USER appuser
 
 ENV PYTHONUNBUFFERED=1
 ENTRYPOINT ["python", "typersteel.py"]
